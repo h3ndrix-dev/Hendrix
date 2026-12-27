@@ -1,5 +1,7 @@
 import Link from "next/link";
+import Image from "next/image";
 import { createPageMetadata } from "@/lib/page-metadata";
+import { photographs } from "@/content/photographs";
 import styles from "./page.module.css";
 
 export const metadata = createPageMetadata(
@@ -54,81 +56,132 @@ const interests = [
   "Creative technology",
 ] as const;
 
-const photoFrames = ["01", "02", "03"] as const;
-
 export default function Home() {
   return (
     <div className={styles.homepage}>
       <section className={`container ${styles.hero}`} aria-labelledby="home-title">
-        <p className={`eyebrow ${styles.heroEyebrow}`}>HENDRIX · A PERSONAL DIGITAL SPACE</p>
+        <p className={`eyebrow ${styles.heroEyebrow}`}>
+          HENDRIX · A PERSONAL DIGITAL SPACE
+        </p>
+
         <h1 id="home-title">
-          A mind exploring <span className={styles.accent}>technology,</span> creativity and everything in between.
+          A mind exploring <span className={styles.accent}>technology,</span>{" "}
+          creativity and everything in between.
         </h1>
+
         <div className={styles.heroBottom}>
           <p className={styles.heroIntro}>
-            I’m Testimony — a Software Engineering student interested in building useful digital experiences, exploring ideas, and documenting the world through photography.
+            I’m Testimony — a Software Engineering student interested in
+            building useful digital experiences, exploring ideas, and
+            documenting the world through photography.
           </p>
+
           <nav className={styles.heroLinks} aria-label="Explore HENDRIX">
-            <Link className={styles.textLink} href="/#about">About <span aria-hidden="true">↓</span></Link>
-            <Link className={styles.textLink} href="/#projects">Projects <span aria-hidden="true">↓</span></Link>
-            <Link className={styles.textLink} href="/photography">Photography <span aria-hidden="true">↗</span></Link>
+            <Link className={styles.textLink} href="/#about">
+              About <span aria-hidden="true">↓</span>
+            </Link>
+            <Link className={styles.textLink} href="/#projects">
+              Projects <span aria-hidden="true">↓</span>
+            </Link>
+            <Link className={styles.textLink} href="/photography">
+              Photography <span aria-hidden="true">↗</span>
+            </Link>
           </nav>
         </div>
       </section>
 
-      <section className={styles.section} id="about" aria-labelledby="about-title">
+      <section
+        className={styles.section}
+        id="about"
+        aria-labelledby="about-title"
+      >
         <div className={`container ${styles.sectionGrid}`}>
           <div className={styles.sectionHeading}>
             <p className="eyebrow">01 / ABOUT</p>
             <h2 id="about-title">A little about me.</h2>
           </div>
+
           <div className={styles.sectionBody}>
             <p className={styles.lede}>
-              I study Software Engineering at Federal University of Technology Minna. I’m interested in building useful digital experiences, exploring ideas, and documenting the world through photography.
+              I study Software Engineering at Federal University of Technology
+              Minna. I’m interested in building useful digital experiences,
+              exploring ideas, and documenting the world through photography.
             </p>
-            <Link className={styles.textLink} href="/#projects">A few things I’ve worked on <span aria-hidden="true">↗</span></Link>
+
+            <Link className={styles.textLink} href="/#projects">
+              A few things I’ve worked on{" "}
+              <span aria-hidden="true">↗</span>
+            </Link>
           </div>
         </div>
       </section>
 
-      <section className={styles.section} id="projects" aria-labelledby="projects-title">
+      <section
+        className={styles.section}
+        id="projects"
+        aria-labelledby="projects-title"
+      >
         <div className={`container ${styles.projectsSection}`}>
           <div className={styles.projectsHeading}>
             <div>
               <p className="eyebrow">02 / SELECTED WORK</p>
               <h2 id="projects-title">Projects and ideas.</h2>
             </div>
+
             <p className={styles.sectionSummary}>
-              A mix of things I’ve built, contributed to, and am still thinking through.
+              A mix of things I’ve built, contributed to, and am still thinking
+              through.
             </p>
           </div>
+
           <div className={styles.projectList}>
             {projects.map((project) => (
               <article className={styles.project} key={project.name}>
-                <p className={styles.projectNumber} aria-hidden="true">{project.number}</p>
+                <p className={styles.projectNumber} aria-hidden="true">
+                  {project.number}
+                </p>
+
                 <div className={styles.projectMain}>
                   <p className="eyebrow">{project.category}</p>
                   <h3>{project.name}</h3>
-                  <p className={styles.projectDescription}>{project.description}</p>
+                  <p className={styles.projectDescription}>
+                    {project.description}
+                  </p>
+
                   {"contribution" in project && (
                     <p className={styles.contribution}>
                       <span>My contribution</span> {project.contribution}
                     </p>
                   )}
                 </div>
+
                 <div className={styles.projectAside}>
-                  {"status" in project && <span className={styles.projectStatus}>{project.status}</span>}
-                  {"href" in project && (
-                    project.href.startsWith("/") ? (
-                      <Link className={styles.textLink} href={project.href}>
-                        {project.linkLabel} <span aria-hidden="true">↗</span>
+                  {"status" in project && (
+                    <span className={styles.projectStatus}>
+                      {project.status}
+                    </span>
+                  )}
+
+                  {"href" in project &&
+                    (project.href.startsWith("/") ? (
+                      <Link
+                        className={styles.textLink}
+                        href={project.href}
+                      >
+                        {project.linkLabel}{" "}
+                        <span aria-hidden="true">↗</span>
                       </Link>
                     ) : (
-                      <a className={styles.textLink} href={project.href} target="_blank" rel="noreferrer">
-                        {project.linkLabel} <span aria-hidden="true">↗</span>
+                      <a
+                        className={styles.textLink}
+                        href={project.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {project.linkLabel}{" "}
+                        <span aria-hidden="true">↗</span>
                       </a>
-                    )
-                  )}
+                    ))}
                 </div>
               </article>
             ))}
@@ -136,44 +189,75 @@ export default function Home() {
         </div>
       </section>
 
-      <section className={styles.section} id="photography" aria-labelledby="photography-title">
+      <section
+        className={styles.section}
+        id="photography"
+        aria-labelledby="photography-title"
+      >
         <div className={`container ${styles.sectionGrid}`}>
           <div className={styles.sectionHeading}>
             <p className="eyebrow">03 / PHOTOGRAPHY</p>
             <h2 id="photography-title">Hendrix Photos.</h2>
+
             <p className={styles.smallCopy}>
-              Photography is an important creative practice. These marked placeholders are waiting for original photographs.
+              Photography is an important creative practice. A collection of
+              moments, places, and stories captured through my lens.
             </p>
           </div>
+
           <div className={styles.photoGrid}>
-            {photoFrames.map((frame, index) => (
-              <div
-                className={`${styles.photoPlaceholder} ${index === 0 ? styles.photoPlaceholderLarge : ""}`}
-                key={frame}
-                aria-hidden="true"
+            {photographs.slice(0, 3).map((photo, index) => (
+              <Link
+                className={`${styles.photoPlaceholder} ${
+                  index === 0 ? styles.photoPlaceholderLarge : ""
+                }`}
+                href="/photography"
+                key={photo.id}
+                aria-label={`View ${photo.title} in the photography archive`}
               >
-                <span className={styles.photoPlaceholderNumber}>{frame}</span>
-                <span className={styles.photoPlaceholderLabel}>Original photo needed</span>
-                <span className={styles.photoPlaceholderMark}>＋</span>
-              </div>
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  style={{ objectFit: "cover" }}
+                />
+              </Link>
             ))}
           </div>
-          <Link className={`${styles.textLink} ${styles.photoArchiveLink}`} href="/photography">
+
+          <Link
+            className={`${styles.textLink} ${styles.photoArchiveLink}`}
+            href="/photography"
+          >
             Explore Hendrix Photos <span aria-hidden="true">↗</span>
           </Link>
         </div>
       </section>
 
-      <section className={styles.section} id="journal" aria-labelledby="journal-title">
+      <section
+        className={styles.section}
+        id="journal"
+        aria-labelledby="journal-title"
+      >
         <div className={`container ${styles.sectionGrid}`}>
           <div className={styles.sectionHeading}>
             <p className="eyebrow">04 / JOURNAL</p>
             <h2 id="journal-title">Notes for later.</h2>
           </div>
+
           <div className={styles.emptyState}>
             <p className="eyebrow">NO ENTRIES YET</p>
-            <p>Observations, learning notes, and creative writing will live here when there’s something to share.</p>
-            <p><Link className={styles.textLink} href="/journal">Visit the journal archive <span aria-hidden="true">↗</span></Link></p>
+            <p>
+              Observations, learning notes, and creative writing will live here
+              when there’s something to share.
+            </p>
+            <p>
+              <Link className={styles.textLink} href="/journal">
+                Visit the journal archive{" "}
+                <span aria-hidden="true">↗</span>
+              </Link>
+            </p>
           </div>
         </div>
       </section>
@@ -184,19 +268,30 @@ export default function Home() {
             <p className="eyebrow">05 / IN PROGRESS</p>
             <h2 id="exploring-title">Currently exploring.</h2>
           </div>
+
           <ul className={styles.interestList}>
-            {interests.map((interest) => <li key={interest}>{interest}</li>)}
+            {interests.map((interest) => (
+              <li key={interest}>{interest}</li>
+            ))}
           </ul>
         </div>
       </section>
 
-      <section className={`${styles.section} ${styles.contactSection}`} id="contact" aria-labelledby="contact-title">
+      <section
+        className={`${styles.section} ${styles.contactSection}`}
+        id="contact"
+        aria-labelledby="contact-title"
+      >
         <div className={`container ${styles.contactInner}`}>
           <div>
             <p className="eyebrow">06 / CONTACT</p>
             <h2 id="contact-title">Have something in mind?</h2>
-            <p className={styles.contactCopy}>For project conversations and other enquiries, choose a contact method or public profile.</p>
+            <p className={styles.contactCopy}>
+              For project conversations and other enquiries, choose a contact
+              method or public profile.
+            </p>
           </div>
+
           <Link className={styles.contactLink} href="/contact">
             Get in touch <span aria-hidden="true">↗</span>
           </Link>
