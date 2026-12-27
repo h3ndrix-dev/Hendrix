@@ -1,0 +1,277 @@
+.galleryGrid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.8rem, 1.5vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.galleryItem[data-orientation="portrait"],
+.galleryItem[data-orientation="square"] {
+  grid-column: span 4;
+}
+
+.galleryItem[data-orientation="landscape"] {
+  grid-column: span 8;
+}
+
+.photoButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.photoFigure {
+  margin: 0;
+}
+
+.photoFrame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.photoFrame[data-orientation="portrait"] {
+  aspect-ratio: 4 / 5;
+}
+
+.photoFrame[data-orientation="landscape"] {
+  aspect-ratio: 3 / 2;
+}
+
+.photoFrame[data-orientation="square"] {
+  aspect-ratio: 1;
+}
+
+.photoImage {
+  object-fit: cover;
+  transition: transform 240ms ease;
+}
+
+.photoButton:hover .photoImage {
+  transform: scale(1.025);
+}
+
+.photoCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.7rem;
+}
+
+.photoTitle {
+  font: 500 0.95rem/1.4 var(--font-display);
+}
+
+.photoCollection {
+  color: var(--muted);
+  font: 0.65rem/1.5 var(--font-mono);
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.photoButton:focus-visible .photoFrame {
+  outline: 2px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.viewerDialog {
+  width: min(1100px, calc(100% - 2rem));
+  max-width: none;
+  max-height: 92vh;
+  margin: auto;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 0;
+  background: var(--page);
+  color: var(--ink);
+  box-shadow: 0 1.5rem 5rem color-mix(in srgb, var(--ink) 22%, transparent);
+}
+
+.viewerDialog::backdrop {
+  background: color-mix(in srgb, var(--ink) 70%, transparent);
+}
+
+.viewerContent {
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.viewerTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.viewerClose,
+.viewerNavigation button {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.viewerClose {
+  padding-inline: 0.75rem;
+  font-size: 0.82rem;
+}
+
+.viewerClose span {
+  font-size: 1.15rem;
+}
+
+.viewerClose:hover,
+.viewerNavigation button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.viewerFigure {
+  margin: 0;
+}
+
+.viewerImageFrame {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-height: 68vh;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.viewerImageFrame[data-orientation="portrait"] {
+  aspect-ratio: 4 / 5;
+}
+
+.viewerImageFrame[data-orientation="landscape"] {
+  aspect-ratio: 3 / 2;
+}
+
+.viewerImageFrame[data-orientation="square"] {
+  aspect-ratio: 1;
+}
+
+.viewerImage {
+  object-fit: contain;
+}
+
+.viewerCaption {
+  padding-top: 1rem;
+}
+
+.viewerCaption h2 {
+  margin: 0 0 0.4rem;
+  font: 500 clamp(1.4rem, 3vw, 2rem) / 1.2 var(--font-display);
+  letter-spacing: -0.04em;
+}
+
+.viewerCaption > p {
+  max-width: 700px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.viewerMetadata {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1rem;
+  margin-top: 0.8rem;
+  color: var(--muted);
+  font: 0.65rem/1.5 var(--font-mono);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+.viewerNavigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+
+.viewerNavigation button {
+  padding-inline: 0.8rem;
+  font-size: 0.82rem;
+}
+
+.emptyState {
+  display: grid;
+  max-width: 900px;
+  gap: 1rem;
+  padding: clamp(2rem, 5vw, 4rem) 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.emptyState h3 {
+  max-width: 650px;
+  margin: 0;
+  font: 500 clamp(1.8rem, 4vw, 3.25rem) / 1.08 var(--font-display);
+  letter-spacing: -0.06em;
+  text-wrap: balance;
+}
+
+.emptyState > p:last-child {
+  max-width: 480px;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+@media (max-width: 900px) {
+  .galleryGrid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .galleryItem[data-orientation="portrait"],
+  .galleryItem[data-orientation="square"] {
+    grid-column: span 3;
+  }
+
+  .galleryItem[data-orientation="landscape"] {
+    grid-column: span 6;
+  }
+}
+
+@media (max-width: 560px) {
+  .galleryGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .galleryItem[data-orientation="portrait"],
+  .galleryItem[data-orientation="square"],
+  .galleryItem[data-orientation="landscape"] {
+    grid-column: 1;
+  }
+
+  .photoCaption {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .photoCollection {
+    text-align: left;
+  }
+}
