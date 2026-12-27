@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { createPageMetadata } from "@/lib/page-metadata";
-import { journalEntries } from "@/content/journal";
+import { getJournalEntries } from "@/content/journal";
 import styles from "./journal.module.css";
 
 export const metadata = createPageMetadata(
@@ -9,6 +9,8 @@ export const metadata = createPageMetadata(
 );
 
 export default function JournalPage() {
+  const journalEntries = getJournalEntries();
+
   return (
     <div className={`container ${styles.journalPage}`}>
       <header className={styles.pageHeader}>
@@ -24,10 +26,14 @@ export default function JournalPage() {
           <p className="eyebrow">THE ARCHIVE</p>
           <h2 id="journal-archive-title">Articles and notes.</h2>
         </div>
+
         {journalEntries.length === 0 ? (
           <div className={styles.emptyState}>
             <p className="eyebrow">NO ENTRIES YET</p>
-            <p>There’s no published writing here yet. New notes will appear when they’re ready to share.</p>
+            <p>
+              There’s no published writing here yet. New notes will appear
+              when they’re ready to share.
+            </p>
           </div>
         ) : (
           <ol className={styles.entryList}>
@@ -35,10 +41,23 @@ export default function JournalPage() {
               <li className={styles.entry} key={entry.slug}>
                 <article>
                   <div className={styles.entryMeta}>
-                    {entry.publishedAt && <time dateTime={entry.publishedAt}>{entry.publishedAt}</time>}
-                    {entry.tags?.map((tag) => <span key={tag}>{tag}</span>)}
+                    {entry.publishedAt && (
+                      <time dateTime={entry.publishedAt}>
+                        {entry.publishedAt}
+                      </time>
+                    )}
+
+                    {entry.tags.map((tag) => (
+                      <span key={tag}>{tag}</span>
+                    ))}
                   </div>
-                  <h3><Link href={`/journal/${entry.slug}`}>{entry.title}</Link></h3>
+
+                  <h3>
+                    <Link href={`/journal/${entry.slug}`}>
+                      {entry.title}
+                    </Link>
+                  </h3>
+
                   <p>{entry.summary}</p>
                 </article>
               </li>

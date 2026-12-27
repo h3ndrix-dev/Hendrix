@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { journalEntries } from "@/content/journal";
+
+import { getJournalEntries } from "@/content/journal";
 import { projects } from "@/content/projects";
 
 const publicRoutes = [
@@ -15,14 +16,18 @@ const publicRoutes = [
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteOrigin = process.env.SITE_URL?.trim();
+
   if (!siteOrigin) return [];
 
   const baseUrl = new URL(siteOrigin);
+
   const routes = [
     ...publicRoutes,
     ...projects.map((project) => `/projects/${project.slug}`),
-    ...journalEntries.map((entry) => `/journal/${entry.slug}`),
+    ...getJournalEntries().map((entry) => `/journal/${entry.slug}`),
   ];
 
-  return routes.map((route) => ({ url: new URL(route, baseUrl).toString() }));
-}
+  return routes.map((route) => ({
+    url: new URL(route, baseUrl).toString(),
+  }));
+} 
