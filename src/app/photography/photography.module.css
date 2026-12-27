@@ -1,0 +1,56 @@
+.photographyPage {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+.pageHeader {
+  max-width: 980px;
+  padding-bottom: clamp(3.5rem, 8vw, 7rem);
+}
+
+.pageHeader h1 {
+  margin: 1.4rem 0 1.2rem;
+  font: 500 clamp(3.4rem, 9vw, 7.5rem) / 0.95 var(--font-display);
+  letter-spacing: -0.08em;
+  text-wrap: balance;
+}
+
+.pageIntro {
+  max-width: 650px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  line-height: 1.7;
+}
+
+.gallerySection {
+  display: grid;
+  gap: clamp(1.5rem, 4vw, 3.25rem);
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.galleryHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.galleryHeading h2 {
+  margin: 0;
+  font: 500 clamp(1.5rem, 3vw, 2.25rem) / 1.15 var(--font-display);
+  letter-spacing: -0.045em;
+}
+
+@media (max-width: 760px) {
+  .photographyPage {
+    padding-block: 3.75rem;
+  }
+
+  .galleryHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+}

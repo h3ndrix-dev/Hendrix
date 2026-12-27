@@ -16,3 +16,9 @@ Implement or refine:
 Do not create a contact form that pretends to send messages. If no backend exists, use a clearly explained mailto link or approved contact destination.
 
 Run lint, type-check, and production build if available. Report remaining content placeholders and any decisions requiring owner approval.
+my phone number: 09037799686
+email: mikkyandtboy@gmail.com
+tiktok: https://www.tiktok.com/@hendrix_photos?_r=1&_t=ZS-9CZJuCYXEW4
+x: https://x.com/TestimonyM55508
+insta: https://www.instagram.com/hendrix_media1?dmpr=MXgxOGV4NXJyZmd0eQ==
+snapchat: https://www.snapchat.com/add/oluwanifemi4?share_id=7wb0TVNdqzE&locale=en-US

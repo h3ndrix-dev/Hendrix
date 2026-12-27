@@ -1,0 +1,87 @@
+.experiment {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.sampleLabel {
+  margin: 0;
+  color: var(--muted);
+  font: 0.72rem/1.5 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.sample {
+  min-height: 2.4em;
+  margin: 1.5rem 0 2rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.controls {
+  border-top: 1px solid var(--line);
+  padding-top: 1.25rem;
+}
+
+.controls label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+
+.controls output {
+  color: var(--muted);
+  font: 0.8rem/1.5 var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.controls input {
+  display: block;
+  width: 100%;
+  margin: 1rem 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.controlFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.controlFooter button {
+  min-width: 44px;
+  min-height: 42px;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: transparent;
+  cursor: pointer;
+}
+
+.controlFooter button:hover:not(:disabled) {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.controlFooter button:disabled {
+  color: var(--muted);
+  cursor: default;
+  opacity: 0.65;
+}
+
+@media (max-width: 420px) {
+  .controlFooter {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

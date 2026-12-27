@@ -1,0 +1,119 @@
+.contactPage {
+  padding-block: clamp(4rem, 9vw, 7.5rem);
+}
+
+.pageHeader {
+  max-width: 860px;
+  padding-bottom: clamp(3.5rem, 8vw, 7rem);
+}
+
+.pageHeader h1 {
+  margin: 1.4rem 0 1.2rem;
+  font: 500 clamp(3.4rem, 9vw, 7.5rem) / 0.95 var(--font-display);
+  letter-spacing: -0.08em;
+  text-wrap: balance;
+}
+
+.pageIntro {
+  max-width: 650px;
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  line-height: 1.7;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.7fr);
+  gap: clamp(2rem, 8vw, 8rem);
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.directContact h2,
+.socialSection h2 {
+  margin: 0.8rem 0 1.5rem;
+  font: 500 clamp(1.55rem, 3vw, 2.2rem) / 1.15 var(--font-display);
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.contactDetails {
+  margin: 0;
+}
+
+.contactDetail {
+  display: grid;
+  grid-template-columns: minmax(4.5rem, 0.35fr) minmax(0, 1fr);
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  padding-block: 1rem;
+}
+
+.contactDetail dt {
+  color: var(--muted);
+  font: 0.72rem/1.5 var(--font-mono);
+  text-transform: uppercase;
+}
+
+.contactDetail dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.contactDetail a {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.2rem;
+}
+
+.contactDetail a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.socialList {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+  list-style: none;
+}
+
+.socialList li {
+  border-bottom: 1px solid var(--line);
+}
+
+.socialLink {
+  display: grid;
+  grid-template-columns: minmax(5rem, 0.55fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 54px;
+  color: var(--ink);
+}
+
+.socialLink:hover {
+  color: var(--accent);
+}
+
+.socialHandle {
+  color: var(--muted);
+  font-size: 0.88rem;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .contactPage {
+    padding-block: 3.75rem;
+  }
+
+  .contactGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .socialLink {
+    grid-template-columns: minmax(4.5rem, 0.45fr) minmax(0, 1fr) auto;
+    gap: 0.75rem;
+  }
+}

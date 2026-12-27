@@ -19,9 +19,9 @@
   --space-5: 3rem;
   --space-6: 4.5rem;
   --space-7: 7rem;
-  --font-body: Inter, "Segoe UI", Arial, sans-serif;
-  --font-display: "Space Grotesk", "Segoe UI", Arial, sans-serif;
-  --font-mono: "JetBrains Mono", Consolas, monospace;
+  --font-body: var(--font-inter), "Segoe UI", Arial, sans-serif;
+  --font-display: var(--font-space-grotesk), "Segoe UI", Arial, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), Consolas, monospace;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -64,15 +64,9 @@ button { color: inherit; }
 .mobile-nav { display: none; }
 .site-footer { border-top: 1px solid var(--line); }
 .footer-inner { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.8rem; }
-.footer-links { display: flex; gap: 1.25rem; }
-.footer-links a:hover { color: var(--ink); }
-.foundation { padding-block: clamp(5rem, 12vw, 10rem); }
-.foundation-copy { max-width: 800px; }
-.foundation h1 { max-width: 780px; margin: 1.5rem 0; font: 500 clamp(3rem, 8vw, 6.75rem)/0.98 var(--font-display); letter-spacing: -0.075em; }
-.foundation h1 span { color: var(--accent); }
-.foundation-lede { max-width: 580px; color: var(--muted); font-size: clamp(1.1rem, 2vw, 1.35rem); line-height: 1.65; }
-.foundation-meta { display: flex; flex-wrap: wrap; gap: 0.65rem 1.6rem; margin-top: var(--space-5); color: var(--muted); font: 0.75rem/1.5 var(--font-mono); }
-.foundation-meta span::before { content: "— "; color: var(--accent); }
+.footer-navigation, .footer-links { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem 1rem; }
+.footer-navigation a, .footer-links a { color: var(--muted); }
+.footer-navigation a:hover, .footer-links a:hover { color: var(--ink); }
 @media (max-width: 760px) {
   .container { width: min(var(--container), calc(100% - 2rem)); }
   .header-inner { min-height: 70px; }
@@ -82,7 +76,7 @@ button { color: inherit; }
   .mobile-nav[hidden] { display: none; }
   .mobile-nav .nav-link { padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
   .footer-inner { min-height: 100px; align-items: flex-start; justify-content: center; flex-direction: column; padding-block: 1.25rem; }
-  .footer-links { gap: 1rem; }
+  .footer-navigation, .footer-links { gap: 0.6rem 0.9rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
