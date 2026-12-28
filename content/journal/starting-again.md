@@ -25,5 +25,11 @@ Growth is not always dramatic. Sometimes it is choosing to try one more time, le
 ## Moving forward
 
 I am learning that a new beginning does not have to be perfect. It only needs to be honest.
-
 And sometimes, that is enough.
+## A moment worth remembering
+
+Some moments are better experienced slowly, without needing to explain them.
+
+![A photograph from my collection](/images/photography/edited-photo%284%29%20%288%29.png)
+
+*An ordinary moment, preserved in a frame.*
