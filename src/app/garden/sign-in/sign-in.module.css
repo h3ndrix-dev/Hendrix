@@ -1,0 +1,85 @@
+.signInPage {
+  display: grid;
+  min-height: min(70vh, 760px);
+  place-items: center;
+  padding-block: clamp(3.5rem, 8vw, 6rem);
+}
+
+.signInPanel {
+  width: min(100%, 460px);
+  border-top: 1px solid var(--line);
+  padding-top: 1.5rem;
+}
+
+.signInPanel h1 {
+  margin: 1rem 0 0.75rem;
+  font: 500 clamp(2.5rem, 8vw, 4rem) / 1 var(--font-display);
+  letter-spacing: -0.065em;
+}
+
+.intro {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.form {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 2rem;
+}
+
+.form label {
+  margin-top: 0.6rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.form input {
+  min-height: 46px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  padding: 0.7rem 0.8rem;
+  font: 1rem/1.4 var(--font-body);
+}
+
+.primaryButton {
+  min-height: 46px;
+  margin-top: 0.8rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--page);
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryButton:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.formError {
+  margin: 1.25rem 0 0;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  padding: 0.8rem 1rem;
+  line-height: 1.5;
+}
+
+.backLink {
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2rem;
+}
+
+.backLink:hover {
+  color: var(--accent);
+}

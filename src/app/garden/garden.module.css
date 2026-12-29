@@ -7,6 +7,26 @@
   padding-bottom: clamp(3.5rem, 8vw, 7rem);
 }
 
+.headerTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.ownerLink {
+  color: var(--muted);
+  font: 0.72rem/1.5 var(--font-mono);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 0.25rem;
+}
+
+.ownerLink:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+
 .pageHeader h1 {
   margin: 1.4rem 0 1.2rem;
   font: 500 clamp(3.4rem, 9vw, 7.5rem) / 0.95 var(--font-display);
@@ -76,6 +96,10 @@
   letter-spacing: -0.035em;
 }
 
+.note h3 a:hover {
+  color: var(--accent);
+}
+
 .note article > p {
   max-width: 620px;
   margin: 0;
@@ -102,5 +126,15 @@
   .gardenSection {
     grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .headerTopline {
+    align-items: flex-start;
+  }
+
+  .ownerLink {
+    white-space: nowrap;
   }
 }
