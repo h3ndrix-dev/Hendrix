@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ReactMarkdown, { type Components } from "react-markdown";
-import { createPageMetadata } from "@/lib/page-metadata";
+import ShareArticleButton from "@/components/share-article-button";
+import { createPageMetadata, getSiteOrigin } from "@/lib/page-metadata";
 import {
+  getJournalArticlePath,
   getJournalEntries,
   getJournalEntry,
 } from "@/content/journal";
@@ -50,7 +52,47 @@ export async function generateMetadata({
     );
   }
 
-  return createPageMetadata(`${entry.title} — HENDRIX`, entry.summary);
+  const siteOrigin = getSiteOrigin();
+  const articlePath = getJournalArticlePath(entry.slug);
+  const canonicalUrl = siteOrigin
+    ? new URL(articlePath, siteOrigin).toString()
+    : undefined;
+  const primaryImage = entry.primaryImage;
+  const imagePath = primaryImage?.url ?? "/api/og";
+  const imageAlt =
+    primaryImage?.alt ||
+    (primaryImage
+      ? entry.title
+      : "HENDRIX — Technology, creativity, and everything between.");
+  const socialImage = siteOrigin
+    ? {
+        url: new URL(imagePath, siteOrigin).toString(),
+        alt: imageAlt,
+        ...(!primaryImage ? { width: 1200, height: 630 } : {}),
+      }
+    : undefined;
+
+  return {
+    title: `${entry.title} — HENDRIX`,
+    description: entry.summary,
+    ...(canonicalUrl ? { alternates: { canonical: canonicalUrl } } : {}),
+    openGraph: {
+      type: "article",
+      siteName: "HENDRIX",
+      title: entry.title,
+      description: entry.summary,
+      ...(canonicalUrl ? { url: canonicalUrl } : {}),
+      ...(entry.publishedAt ? { publishedTime: entry.publishedAt } : {}),
+      ...(entry.tags.length > 0 ? { tags: [...entry.tags] } : {}),
+      ...(socialImage ? { images: [socialImage] } : {}),
+    },
+    twitter: {
+      card: socialImage ? "summary_large_image" : "summary",
+      title: entry.title,
+      description: entry.summary,
+      ...(socialImage ? { images: [socialImage] } : {}),
+    },
+  };
 }
 
 export default async function JournalEntryPage({
@@ -64,6 +106,11 @@ export default async function JournalEntryPage({
   if (!entry) {
     notFound();
   }
+
+  const siteOrigin = getSiteOrigin();
+  const canonicalUrl = siteOrigin
+    ? new URL(getJournalArticlePath(entry.slug), siteOrigin).toString()
+    : undefined;
 
   return (
     <div className={`container ${styles.entryPage}`}>
@@ -92,6 +139,14 @@ export default async function JournalEntryPage({
             {entry.body}
           </ReactMarkdown>
         </div>
+
+        <footer className={styles.articleFooter}>
+          <ShareArticleButton
+            title={entry.title}
+            description={entry.summary}
+            canonicalUrl={canonicalUrl}
+          />
+        </footer>
       </article>
     </div>
   );
