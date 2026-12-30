@@ -74,5 +74,15 @@ export function getJournalEntries(): JournalEntry[] {
 }
 
 export function getJournalEntry(slug: string): JournalEntry | undefined {
-  return readJournalFiles().find((entry) => entry.slug === slug);
+  let decodedSlug = slug;
+
+  try {
+    decodedSlug = decodeURIComponent(slug);
+  } catch {
+    decodedSlug = slug;
+  }
+
+  return readJournalFiles().find(
+    (entry) => entry.slug === slug || entry.slug === decodedSlug,
+  );
 }

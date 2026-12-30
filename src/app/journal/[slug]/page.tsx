@@ -1,13 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ReactMarkdown from "react-markdown";
+import ReactMarkdown, { type Components } from "react-markdown";
 import { createPageMetadata } from "@/lib/page-metadata";
 import {
   getJournalEntries,
   getJournalEntry,
 } from "@/content/journal";
 import styles from "./entry.module.css";
+
+const markdownComponents: Components = {
+  img: ({ src, alt, title }) => {
+    if (typeof src !== "string" || src.trim().length === 0) {
+      return null;
+    }
+
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- Markdown images have unknown natural dimensions, so native img preserves aspect ratio without cropping.
+      <img
+        className={styles.articleImage}
+        src={src}
+        alt={alt ?? ""}
+        title={title}
+        loading="lazy"
+        decoding="async"
+      />
+    );
+  },
+};
 
 export function generateStaticParams() {
   return getJournalEntries().map((entry) => ({
@@ -68,7 +88,9 @@ export default async function JournalEntryPage({
         </header>
 
         <div className={styles.articleBody}>
-          <ReactMarkdown>{entry.body}</ReactMarkdown>
+          <ReactMarkdown components={markdownComponents}>
+            {entry.body}
+          </ReactMarkdown>
         </div>
       </article>
     </div>
