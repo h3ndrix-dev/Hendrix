@@ -1,6 +1,13 @@
 ---
 title: "Beyond the Classroom: Why Must Everything Be Related to What I Study?"
+date : "2026-12-30"
 summary: "An unexpected stop, a photograph, and a reflection on looking beyond the classroom."
+tags :
+ - Personal Growth
+ - Education
+ - Self-Discovery 
+ - Photography 
+draft :  false 
 ---
 
 Beyond the Classroom: Why Must Everything Be Related to What I Study?
